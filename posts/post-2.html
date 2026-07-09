@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>5 Lessons From My Internship | Asad Khan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  :root{--red:#FF2D2D;--black:#0A0A0A;--dark:#111;--white:#fff;--grey:#888;--card-dark:#181818;--card-border:#2A2A2A;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;}
+  a{text-decoration:none;color:inherit;}
+  ::-webkit-scrollbar{width:4px;} ::-webkit-scrollbar-thumb{background:var(--red);border-radius:2px;}
+  nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(10,10,10,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.05);}
+  .nav-logo{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:700;}
+  .nav-right{display:flex;align-items:center;gap:16px;}
+  .back-btn{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid rgba(255,255,255,0.15);color:#ccc;padding:8px 18px;border-radius:50px;font-size:0.82rem;transition:all 0.2s;}
+  .back-btn:hover{border-color:var(--red);color:var(--white);}
+  .btn-hire{background:var(--white);color:var(--black);padding:9px 22px;border-radius:50px;font-size:0.85rem;font-weight:600;}
+  .btn-hire:hover{background:var(--red);color:var(--white);}
+  .post-hero{padding:120px 20px 60px;text-align:center;max-width:760px;margin:0 auto;}
+  .post-cat{display:inline-flex;align-items:center;gap:8px;background:rgba(255,45,45,0.1);border:1px solid rgba(255,45,45,0.25);padding:5px 14px;border-radius:50px;font-size:0.78rem;color:var(--red);font-weight:600;text-transform:uppercase;margin-bottom:20px;}
+  .post-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;line-height:1.15;margin-bottom:20px;}
+  .post-meta{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;color:var(--grey);font-size:0.82rem;}
+  .post-meta span{display:flex;align-items:center;gap:6px;}
+  .post-meta i{color:var(--red);}
+  .post-author{display:flex;align-items:center;gap:10px;margin-top:24px;justify-content:center;}
+  .post-author img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid rgba(255,45,45,0.4);}
+  .post-author-info strong{font-size:0.88rem;display:block;}
+  .post-author-info span{font-size:0.75rem;color:var(--grey);}
+  .post-thumb{max-width:760px;margin:0 auto;padding:0 20px;}
+  .post-thumb img{width:100%;border-radius:20px;object-fit:cover;object-position:top;max-height:380px;border:1px solid var(--card-border);}
+  .post-content{max-width:720px;margin:0 auto;padding:50px 20px 100px;}
+  .post-body h2{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;margin:40px 0 16px;color:var(--white);}
+  .post-body p{color:#bbb;font-size:1rem;line-height:1.85;margin-bottom:20px;}
+  .post-body ul{color:#bbb;font-size:1rem;line-height:1.85;margin-bottom:20px;padding-left:24px;}
+  .post-body li{margin-bottom:8px;}
+  .post-body strong{color:var(--white);font-weight:700;}
+  .post-body blockquote{border-left:3px solid var(--red);padding:16px 20px;background:rgba(255,45,45,0.06);border-radius:0 12px 12px 0;margin:28px 0;color:#ddd;font-style:italic;font-size:1.05rem;}
+  .post-body hr{border:none;border-top:1px solid var(--card-border);margin:40px 0;}
+  .post-body em{color:#aaa;}
+  .lesson-card{background:var(--card-dark);border:1px solid var(--card-border);border-radius:16px;padding:24px 28px;margin-bottom:20px;border-left:3px solid var(--red);}
+  .lesson-num{font-size:0.72rem;color:var(--red);font-weight:700;letter-spacing:2px;margin-bottom:8px;}
+  .lesson-card h3{font-size:1.05rem;font-weight:700;margin-bottom:10px;color:var(--white);}
+  .lesson-card p{color:#aaa;font-size:0.92rem;line-height:1.7;margin:0;}
+  .post-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px;}
+  .post-tag{background:#1a1a1a;border:1px solid var(--card-border);padding:5px 14px;border-radius:6px;font-size:0.78rem;color:#aaa;}
+  .share-strip{background:var(--card-dark);border:1px solid var(--card-border);border-radius:16px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:40px;}
+  .share-strip h4{font-size:1rem;font-weight:700;}
+  .share-strip p{font-size:0.82rem;color:var(--grey);margin-top:4px;}
+  .share-btns{display:flex;gap:10px;}
+  .share-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:50px;font-size:0.8rem;font-weight:600;transition:all 0.2s;}
+  .share-btn.wa{background:rgba(37,211,102,0.1);color:#25d366;border:1px solid rgba(37,211,102,0.3);}
+  .share-btn.wa:hover{background:rgba(37,211,102,0.2);}
+  .share-btn.li{background:rgba(0,119,181,0.1);color:#0077b5;border:1px solid rgba(0,119,181,0.3);}
+  .more-posts{margin-top:20px;}
+  .more-posts h3{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:20px;}
+  .more-post-link{display:flex;align-items:center;gap:14px;background:var(--card-dark);border:1px solid var(--card-border);border-radius:14px;padding:18px 22px;transition:all 0.2s;}
+  .more-post-link:hover{border-color:rgba(255,45,45,0.4);transform:translateX(6px);}
+  .more-post-link i{color:var(--red);font-size:1.1rem;}
+  .more-post-link span{font-size:0.9rem;font-weight:600;}
+  .more-post-link small{display:block;color:var(--grey);font-size:0.78rem;margin-top:3px;}
+  @media(max-width:600px){nav{padding:14px 20px;}.share-strip{flex-direction:column;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="../index.html" class="nav-logo">Asad Khan</a>
+  <div class="nav-right">
+    <a href="../blog.html" class="back-btn"><i class="fas fa-arrow-left"></i> All Posts</a>
+    <a href="../index.html#contact" class="btn-hire">Hire Me ✨</a>
+  </div>
+</nav>
+
+<div class="post-hero">
+  <div class="post-cat"><i class="fas fa-chart-line"></i> Digital Marketing</div>
+  <h1 class="post-title">5 Things I Learned in My Digital Marketing Internship</h1>
+  <div class="post-meta">
+    <span><i class="fas fa-calendar-alt"></i> June 15, 2026</span>
+    <span><i class="fas fa-clock"></i> 4 min read</span>
+    <span><i class="fas fa-eye"></i> 89 views</span>
+  </div>
+  <div class="post-author">
+    <img src="../images/asad-headshot.png" alt="Asad Khan"/>
+    <div class="post-author-info">
+      <strong>Asad Khan</strong>
+      <span>Digital Marketer · Faisalabad, Pakistan</span>
+    </div>
+  </div>
+</div>
+
+<div class="post-thumb">
+  <img src="../images/asad-headshot.png" alt="Asad Khan"/>
+</div>
+
+<div class="post-content">
+  <div class="post-tags">
+    <span class="post-tag">#internship</span>
+    <span class="post-tag">#digital-marketing</span>
+    <span class="post-tag">#lessons</span>
+    <span class="post-tag">#beginner</span>
+    <span class="post-tag">#KB-Agency</span>
+  </div>
+
+  <div class="post-body">
+    <p>I recently completed my internship at <strong>KB Digital Marketing Agency</strong>. One month of real work, real clients, and real pressure. No more theory — just execution.</p>
+    <p>Here are the 5 most honest lessons I learned — things no YouTube video or course prepared me for.</p>
+
+    <div class="lesson-card">
+      <div class="lesson-num">LESSON 01</div>
+      <h3>Consistency Beats Perfection Every Time</h3>
+      <p>I used to spend hours perfecting one post. My manager told me something that changed my mindset completely: <em>"A good post published today beats a perfect post published never."</em> In digital marketing, momentum matters more than perfection. Algorithms reward consistency.</p>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-num">LESSON 02</div>
+      <h3>The Caption Matters More Than the Design</h3>
+      <p>We spent days on beautiful graphics. Then a simple text-based post with a strong caption got 10x the engagement. Copy is king. Learn to write — it's the highest ROI skill in digital marketing.</p>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-num">LESSON 03</div>
+      <h3>You Can't Improve What You Don't Measure</h3>
+      <p>Before my internship, I posted content with no idea what was working. At the agency, everything had a number — reach, engagement rate, click-through rate. Start tracking from day one. Even simple notes in a spreadsheet count.</p>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-num">LESSON 04</div>
+      <h3>Clients Buy Confidence, Not Just Skills</h3>
+      <p>I watched how senior team members communicated with clients. They were clear, confident, and never over-promised. Being a good marketer isn't enough — you need to communicate your value clearly. Work on this as much as your technical skills.</p>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-num">LESSON 05</div>
+      <h3>The Learning Never Stops</h3>
+      <p>The platform that worked last month might not work this month. Algorithms change. That's why I'm currently deep into paid ads training at <strong>SenatorWeRunAds.com</strong> even after finishing my internship. Stay curious.</p>
+    </div>
+
+    <blockquote>"The marketers who win are the ones who stay curious and keep learning."</blockquote>
+
+    <hr/>
+    <p><em>Drop me a message on <strong>WhatsApp</strong> or <strong>LinkedIn</strong> if you want to talk digital marketing. Always happy to connect with fellow learners.</em></p>
+  </div>
+
+  <div class="share-strip">
+    <div>
+      <h4>Did this help you?</h4>
+      <p>Share it with someone starting their marketing journey.</p>
+    </div>
+    <div class="share-btns">
+      <a href="https://wa.me/?text=5%20Lessons%20from%20a%20Digital%20Marketing%20Internship%20by%20Asad%20Khan" target="_blank" class="share-btn wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://asadkhan.netlify.app/posts/post-2.html" target="_blank" class="share-btn li"><i class="fab fa-linkedin"></i> LinkedIn</a>
+    </div>
+  </div>
+
+  <div class="more-posts">
+    <h3>Read Next</h3>
+    <a href="post-1.html" class="more-post-link">
+      <i class="fas fa-arrow-right"></i>
+      <div>
+        <span>How I Built My Freelance Portfolio Website for Free</span>
+        <small>Web Development · 5 min read</small>
+      </div>
+    </a>
+  </div>
+</div>
+</body>
+</html>

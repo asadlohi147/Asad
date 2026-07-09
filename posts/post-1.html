@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>How I Built My Portfolio for Free | Asad Khan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  :root{--red:#FF2D2D;--black:#0A0A0A;--dark:#111;--white:#fff;--grey:#888;--card-dark:#181818;--card-border:#2A2A2A;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;}
+  a{text-decoration:none;color:inherit;}
+  ::-webkit-scrollbar{width:4px;} ::-webkit-scrollbar-thumb{background:var(--red);border-radius:2px;}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:16px 40px;background:rgba(10,10,10,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.05);}
+  .nav-logo{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:700;}
+  .nav-right{display:flex;align-items:center;gap:16px;}
+  .back-btn{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid rgba(255,255,255,0.15);color:#ccc;padding:8px 18px;border-radius:50px;font-size:0.82rem;transition:all 0.2s;}
+  .back-btn:hover{border-color:var(--red);color:var(--white);}
+  .btn-hire{background:var(--white);color:var(--black);padding:9px 22px;border-radius:50px;font-size:0.85rem;font-weight:600;}
+  .btn-hire:hover{background:var(--red);color:var(--white);}
+
+  /* Post Hero */
+  .post-hero{padding:120px 20px 60px;text-align:center;max-width:760px;margin:0 auto;}
+  .post-cat{display:inline-flex;align-items:center;gap:8px;background:rgba(255,45,45,0.1);border:1px solid rgba(255,45,45,0.25);padding:5px 14px;border-radius:50px;font-size:0.78rem;color:var(--red);font-weight:600;text-transform:uppercase;margin-bottom:20px;}
+  .post-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;line-height:1.15;margin-bottom:20px;}
+  .post-meta{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;color:var(--grey);font-size:0.82rem;}
+  .post-meta span{display:flex;align-items:center;gap:6px;}
+  .post-meta i{color:var(--red);}
+  .post-author{display:flex;align-items:center;gap:10px;margin-top:24px;justify-content:center;}
+  .post-author img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid rgba(255,45,45,0.4);}
+  .post-author-info strong{font-size:0.88rem;display:block;}
+  .post-author-info span{font-size:0.75rem;color:var(--grey);}
+
+  /* Thumbnail */
+  .post-thumb{max-width:760px;margin:0 auto 0;padding:0 20px;}
+  .post-thumb img{width:100%;border-radius:20px;object-fit:cover;object-position:top;max-height:420px;border:1px solid var(--card-border);}
+
+  /* Content */
+  .post-content{max-width:720px;margin:0 auto;padding:50px 20px 100px;}
+  .post-body h2{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;margin:40px 0 16px;color:var(--white);}
+  .post-body h3{font-size:1.15rem;font-weight:700;margin:28px 0 12px;color:var(--white);}
+  .post-body p{color:#bbb;font-size:1rem;line-height:1.85;margin-bottom:20px;}
+  .post-body ul,.post-body ol{color:#bbb;font-size:1rem;line-height:1.85;margin-bottom:20px;padding-left:24px;}
+  .post-body li{margin-bottom:8px;}
+  .post-body strong{color:var(--white);font-weight:700;}
+  .post-body blockquote{border-left:3px solid var(--red);padding:16px 20px;background:rgba(255,45,45,0.06);border-radius:0 12px 12px 0;margin:28px 0;color:#ddd;font-style:italic;font-size:1.05rem;}
+  .post-body hr{border:none;border-top:1px solid var(--card-border);margin:40px 0;}
+  .post-body em{color:#aaa;}
+
+  /* Tags */
+  .post-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px;}
+  .post-tag{background:#1a1a1a;border:1px solid var(--card-border);padding:5px 14px;border-radius:6px;font-size:0.78rem;color:#aaa;}
+
+  /* Share */
+  .share-strip{background:var(--card-dark);border:1px solid var(--card-border);border-radius:16px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:40px;}
+  .share-strip h4{font-size:1rem;font-weight:700;}
+  .share-strip p{font-size:0.82rem;color:var(--grey);margin-top:4px;}
+  .share-btns{display:flex;gap:10px;}
+  .share-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:50px;font-size:0.8rem;font-weight:600;transition:all 0.2s;}
+  .share-btn.wa{background:rgba(37,211,102,0.1);color:#25d366;border:1px solid rgba(37,211,102,0.3);}
+  .share-btn.wa:hover{background:rgba(37,211,102,0.2);}
+  .share-btn.li{background:rgba(0,119,181,0.1);color:#0077b5;border:1px solid rgba(0,119,181,0.3);}
+  .share-btn.li:hover{background:rgba(0,119,181,0.2);}
+
+  /* More posts */
+  .more-posts{margin-top:20px;}
+  .more-posts h3{font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:20px;}
+  .more-post-link{display:flex;align-items:center;gap:14px;background:var(--card-dark);border:1px solid var(--card-border);border-radius:14px;padding:18px 22px;transition:all 0.2s;}
+  .more-post-link:hover{border-color:rgba(255,45,45,0.4);transform:translateX(6px);}
+  .more-post-link i{color:var(--red);font-size:1.1rem;}
+  .more-post-link span{font-size:0.9rem;font-weight:600;}
+  .more-post-link small{display:block;color:var(--grey);font-size:0.78rem;margin-top:3px;}
+
+  @media(max-width:600px){nav{padding:14px 20px;}.post-meta{gap:12px;}.share-strip{flex-direction:column;}.share-btns{flex-wrap:wrap;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Asad Khan</a>
+  <div class="nav-right">
+    <a href="blog.html" class="back-btn"><i class="fas fa-arrow-left"></i> All Posts</a>
+    <a href="index.html#contact" class="btn-hire">Hire Me ✨</a>
+  </div>
+</nav>
+
+<div class="post-hero">
+  <div class="post-cat"><i class="fas fa-laptop-code"></i> Web Development</div>
+  <h1 class="post-title">How I Built My Freelance Portfolio Website for Free</h1>
+  <div class="post-meta">
+    <span><i class="fas fa-calendar-alt"></i> July 1, 2026</span>
+    <span><i class="fas fa-clock"></i> 5 min read</span>
+    <span><i class="fas fa-eye"></i> 124 views</span>
+  </div>
+  <div class="post-author">
+    <img src="../images/asad-headshot.png" alt="Asad Khan"/>
+    <div class="post-author-info">
+      <strong>Asad Khan</strong>
+      <span>Digital Marketer · Faisalabad, Pakistan</span>
+    </div>
+  </div>
+</div>
+
+<div class="post-thumb">
+  <img src="../images/asad-desk.png" alt="Asad at his desk"/>
+</div>
+
+<div class="post-content">
+  <div class="post-tags">
+    <span class="post-tag">#portfolio</span>
+    <span class="post-tag">#github-pages</span>
+    <span class="post-tag">#freelancing</span>
+    <span class="post-tag">#web-development</span>
+    <span class="post-tag">#free-tools</span>
+  </div>
+
+  <div class="post-body">
+    <p>When I first started thinking about freelancing, I knew I needed one thing more than anything else — a professional online presence. Not just a LinkedIn profile. A real website with my name on it.</p>
+    <p>The problem? I had zero budget.</p>
+    <p>So I decided to figure it out myself. And I did — completely free.</p>
+
+    <h2>What I Built</h2>
+    <p>A full professional portfolio website with:</p>
+    <ul>
+      <li>Animated hero section with my photo and desk setup</li>
+      <li>Voice intro that speaks when visitors land on the page</li>
+      <li>Skills, Experience, Projects, and Certifications sections</li>
+      <li>A working contact form that sends messages directly to my Gmail</li>
+      <li>A WhatsApp floating chat button (always visible)</li>
+      <li>A 3D "Hire Me" modal form with full project details</li>
+      <li>A beautiful Thank You page after form submission</li>
+      <li>This blog section you're reading right now</li>
+    </ul>
+    <p>All of it — completely free. No hosting fee. No domain fee. No monthly bill.</p>
+
+    <h2>Tools I Used (All Free)</h2>
+
+    <h3>GitHub Pages</h3>
+    <p>Free hosting forever. You push your HTML files to a GitHub repository and your site goes live at <strong>username.github.io</strong>. No credit card required, no expiry, no limits on traffic for a personal site.</p>
+
+    <h3>Formspree</h3>
+    <p>Free contact form backend. When someone fills your form, the message goes straight to your Gmail. The free plan allows 50 submissions per month — more than enough when you're starting out.</p>
+
+    <h3>Netlify (for the blog)</h3>
+    <p>When I wanted to add this blog with an admin panel, I moved to Netlify. Still completely free. Now I can log into an admin dashboard and write posts without touching a single line of code.</p>
+
+    <h3>Font Awesome + Google Fonts</h3>
+    <p>Free icons and premium typography — loaded from CDN, no download needed.</p>
+
+    <blockquote>"You don't need money to start. You need consistency and the willingness to learn."</blockquote>
+
+    <h2>The Biggest Lesson</h2>
+    <p>Every problem I ran into while building this site — GitHub deployment errors, form not working, images not loading — I researched, figured out, and solved myself. That problem-solving process is itself a skill that makes you a better marketer and developer.</p>
+    <p>If you're a freelancer with no budget — start here. Build your portfolio first. Everything else follows.</p>
+
+    <hr/>
+
+    <p><em>Currently learning Meta and Google Ads through <strong>SenatorWeRunAds.com</strong>. Follow my journey on Instagram <strong>@asadlodhi_143</strong></em></p>
+  </div>
+
+  <!-- Share -->
+  <div class="share-strip">
+    <div>
+      <h4>Found this helpful?</h4>
+      <p>Share it with someone who needs to build their portfolio.</p>
+    </div>
+    <div class="share-btns">
+      <a href="https://wa.me/?text=Check%20this%20out%3A%20How%20to%20build%20a%20portfolio%20for%20free%20by%20Asad%20Khan" target="_blank" class="share-btn wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://asadkhan.netlify.app/posts/post-1.html" target="_blank" class="share-btn li"><i class="fab fa-linkedin"></i> LinkedIn</a>
+    </div>
+  </div>
+
+  <!-- More posts -->
+  <div class="more-posts">
+    <h3>Read Next</h3>
+    <a href="post-2.html" class="more-post-link">
+      <i class="fas fa-arrow-right"></i>
+      <div>
+        <span>5 Things I Learned in My Digital Marketing Internship</span>
+        <small>Digital Marketing · 4 min read</small>
+      </div>
+    </a>
+  </div>
+</div>
+
+</body>
+</html>
